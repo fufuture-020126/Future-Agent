@@ -42,13 +42,9 @@ pip install -e ".[dev]"
 
 ```bash
 cp .env.example .env
-# 或生产环境配置（优先级更高）
-cp .env.example .env.prod
 ```
 
-编辑 `.env` 或 `.env.prod`，填写 `OPENAI_API_KEY`，按需调整 `OPENAI_BASE_URL` 和 `OPENAI_MODEL`。
-
-**配置优先级**：`.env.prod` > `.env`（优先使用 `.env.prod`，不存在时才读取 `.env`）
+编辑 `.env`，填写 `OPENAI_API_KEY`，按需调整 `OPENAI_BASE_URL` 和 `OPENAI_MODEL`。
 
 3. 启动问答：
 
@@ -66,16 +62,4 @@ pytest
 
 ## 状态
 
-**当前版本：v0.1.0**
-
-✅ 已完成：
-- 完整的项目基础框架（配置管理、LLM 客户端、Agent 核心、CLI 入口）
-- 基础多轮问答功能（自动保留对话上下文）
-- 单元测试覆盖核心逻辑
-- 自动提交前更新 README 的 skill（`.workbuddy/skills/auto-update-readme/`）
-
-🔜 后续计划：
-- 工具调用能力（Function Calling）
-- 记忆系统（短期/长期记忆）
-- 任务规划与执行
-- 更多...
+项目处于持续开发中，内容和功能会不定期进行更新。
