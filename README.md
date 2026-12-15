@@ -42,9 +42,13 @@ pip install -e ".[dev]"
 
 ```bash
 cp .env.example .env
+# 或生产环境配置（优先级更高）
+cp .env.example .env.prod
 ```
 
-编辑 `.env`，填写 `OPENAI_API_KEY`，按需调整 `OPENAI_BASE_URL` 和 `OPENAI_MODEL`。
+编辑 `.env` 或 `.env.prod`，填写 `OPENAI_API_KEY`，按需调整 `OPENAI_BASE_URL` 和 `OPENAI_MODEL`。
+
+**配置优先级**：`.env.prod` > `.env`（优先使用 `.env.prod`，不存在时才读取 `.env`）
 
 3. 启动问答：
 

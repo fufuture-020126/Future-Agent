@@ -13,11 +13,14 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
-        load_dotenv()
+        # 优先加载 .env.prod，不存在时回退到 .env
+        load_dotenv(".env.prod")
+        load_dotenv(".env")
+        
         api_key = os.getenv("OPENAI_API_KEY", "").strip()
         if not api_key:
             raise ValueError(
-                "未检测到 OPENAI_API_KEY，请复制 .env.example 为 .env 并填写。"
+                "未检测到 OPENAI_API_KEY，请在 .env.prod 或 .env 中配置。"
             )
         return cls(
             api_key=api_key,
